@@ -1,0 +1,88 @@
+{
+  "name": "aexoedits",
+  "private": true,
+  "version": "0.3.0",
+  "description": "AexoEdits: a free, local clipping studio by Aexo Labs (UI + Electron shell). Engine: tools/engine.py",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "check": "tsc --noEmit",
+    "app": "electron .",
+    "dist": "npm run build && electron-builder --win nsis --publish never"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.2.5",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "lucide-react": "^0.511.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.6",
+    "@types/react-dom": "19.1.5",
+    "@vitejs/plugin-react": "4.5.0",
+    "electron": "45.2.3",
+    "electron-builder": "26.18.1",
+    "typescript": "5.8.3",
+    "vite": "6.4.6"
+  },
+  "author": "Aexo Labs",
+  "build": {
+    "appId": "AexoLabs.AexoEdits",
+    "productName": "AexoEdits",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "dist",
+        "to": "code/app/dist"
+      },
+      {
+        "from": "../tools",
+        "to": "code/tools",
+        "filter": [
+          "**/*.py"
+        ]
+      },
+      {
+        "from": "../Styles",
+        "to": "code/Styles"
+      },
+      {
+        "from": "..",
+        "to": "code",
+        "filter": [
+          "setup.ps1",
+          "requirements.txt",
+          "LICENSE",
+          "README.md",
+          "THIRD_PARTY.md",
+          "PRIVACY.md",
+          "CHANGELOG.md",
+          "AGENTS.md"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "electron/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "license": "../LICENSE",
+      "shortcutName": "AexoEdits"
+    }
+  },
+  "repository": "github:aexolabs/aexoedits"
+}

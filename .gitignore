@@ -1,0 +1,64 @@
+# AexoEdits product repo (private): code, app, knowledge. Allowlist: only the paths below go in.
+# Never in git: client folders, footage, frames, audio, renders, reference videos, fonts, the asset library.
+/*
+!/.gitignore
+!/tools/
+!/app/
+!/Styles/
+!/notes/
+!/CLAUDE.md
+!/README.md
+!/LICENSE
+!/CHANGELOG.md
+!/LESSONS.md
+!/requirements.txt
+!/niches.json
+!/setup.ps1
+!/setup.sh
+!/THIRD_PARTY.md
+!/PRIVACY.md
+!/AGENTS.md
+!/.github/
+
+# build output, environments, caches
+node_modules/
+dist/
+out/
+release/
+__pycache__/
+*.pyc
+.env*
+*.key
+*.pem
+
+# media, frames and fonts anywhere
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.heic
+*.ttf
+*.otf
+*.woff
+*.woff2
+*.zip
+*.cube
+*.db
+
+# app icons are ours
+!/app/public/*.png
+!/app/electron/icon.png
+!/app/electron/icon.ico

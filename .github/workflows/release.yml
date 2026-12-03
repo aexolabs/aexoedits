@@ -1,0 +1,44 @@
+name: Release
+# Push a tag like v0.3.0: builds the unsigned Windows installer, publishes it with SHA-256 checksums and a
+# build attestation (gh attestation verify <file> -R <owner>/<repo>) on the repo's Releases page.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+  pull_request:  # build-only check when packaging changes (publishing needs a tag)
+    paths: [app/package.json, app/electron/**, setup.ps1, .github/workflows/release.yml]
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: app/package-lock.json }
+      - name: Build installer
+        working-directory: app
+        run: |
+          npm ci
+          npm run dist
+      - name: Checksums
+        shell: bash
+        working-directory: app/release
+        run: sha256sum *.exe > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - uses: actions/attest-build-provenance@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with: { subject-path: "app/release/*.exe" }
+      - uses: actions/upload-artifact@v4
+        if: "!startsWith(github.ref, 'refs/tags/')"
+        with: { name: installer, path: "app/release/*.exe", retention-days: 3 }
+      - name: Publish
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release create "$GITHUB_REF_NAME" app/release/*.exe app/release/SHA256SUMS.txt --title "AexoEdits $GITHUB_REF_NAME" \
+            --notes "Unsigned Windows installer (Windows shows a SmartScreen warning: More info -> Run anyway). Check the download against SHA256SUMS.txt. The starter pack zip is attached separately. See CHANGELOG.md."

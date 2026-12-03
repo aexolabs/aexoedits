@@ -1,0 +1,14 @@
+{
+ "label": "General",
+ "free_only": true,
+ "accent": "#FFD23F",
+ "caption_font": "Archivo Condensed Black",
+ "title_font": "Permanent Marker",
+ "subject": "a video",
+ "channel": "a short-form video channel",
+ "host": "the speaker",
+ "voice": "clear, specific and a little playful",
+ "youtube": {"series": "", "tags": ["#Shorts"], "link": "Full video on the channel.", "sign_off": ""},
+ "cities": {},
+ "moments": {"cap": 7, "min_score": 50}
+}

@@ -1,0 +1,119 @@
+{
+ "total_sec": {
+  "p25": 38.8,
+  "median": 64.3,
+  "p75": 89.9,
+  "max": 156.3
+ },
+ "counts": {
+  "talk": {
+   "median": 5,
+   "p75": 8,
+   "max": 9
+  },
+  "broll": {
+   "median": 6,
+   "p75": 6,
+   "max": 15
+  },
+  "photo": {
+   "median": 3,
+   "p75": 4,
+   "max": 11
+  }
+ },
+ "hold": {
+  "talk": {
+   "p25": 3.04,
+   "median": 5.48,
+   "p75": 8.82,
+   "max": 30.57
+  },
+  "broll": {
+   "p25": 3.25,
+   "median": 4.18,
+   "p75": 5.1,
+   "max": 12.15
+  },
+  "photo": {
+   "p25": 2.79,
+   "median": 2.84,
+   "p75": 3.25,
+   "max": 4.18
+  }
+ },
+ "talk_sec": {
+  "median": 33.7,
+  "p75": 64.0,
+  "max": 70.8
+ },
+ "talk_share": 0.61,
+ "broll_in": 0.5,
+ "broll_vol": 1.0,
+ "push": {
+  "median": 0.05,
+  "p75": 0.1
+ },
+ "covers_per_talk": 0,
+ "clips_used": 0.7,
+ "photos_used": 0.5,
+ "title": {
+  "at": 4.6,
+  "dur": 2.8,
+  "drops_city": 0
+ },
+ "shape": "TBTBP",
+ "shapes": [
+  "BP",
+  "BTBP",
+  "BTBTBTPB",
+  "BTBTBTPBTP",
+  "TBP",
+  "TBTBP",
+  "TBTBTBTBP",
+  "TBTBTBTBT",
+  "TBTP",
+  "TPBTP"
+ ],
+ "transitions": 0.0,
+ "client": "General",
+ "n": 0,
+ "generalised": "shipped defaults: pacing numbers from 14 approved shorts, sounds from the starter pack",
+ "from": [],
+ "updated": "2026-11-21",
+ "max_sec": 60,
+ "caption_fixes": {},
+ "prefs": {},
+ "youtube_examples": [],
+ "first_vs_approved": [],
+ "music": {
+  "file": "music/starter/chill-walk.mp3",
+  "vol": 0.3,
+  "duck": 0.1,
+  "start": 0
+ },
+ "ambience": null,
+ "sfx": {
+  "first_broll": {
+   "rate": 0.21,
+   "file": [
+    "sfx/starter/whooshes/whoosh-long.wav",
+    0.3
+   ]
+  },
+  "first_photo": {
+   "rate": 0.36,
+   "file": [
+    "sfx/starter/whooshes/swipe.wav",
+    0.35
+   ]
+  },
+  "last": {
+   "rate": 0.86,
+   "file": [
+    "sfx/starter/shine/sparkle.wav",
+    0.4
+   ]
+  }
+ }
+}

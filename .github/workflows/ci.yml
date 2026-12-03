@@ -1,0 +1,51 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    # Linux on every push; Windows and macOS only on PRs / manual runs (saves private-repo minutes).
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ github.event_name == 'push' && fromJSON('["ubuntu-latest"]') || fromJSON('["ubuntu-latest","windows-latest","macos-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    env:
+      AEXO_WORK: ${{ github.workspace }}/ci-work
+      AEXO_ENGINE_PORT: "8799"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: app/package-lock.json }
+      - uses: FedericoCarboni/setup-ffmpeg@v3
+        if: runner.os != 'macOS'
+      - run: brew install ffmpeg
+        if: runner.os == 'macOS'
+      - name: Python deps (engine only; whisper is not needed for the checks)
+        run: pip install fastapi==0.163.2 uvicorn==0.54.0 psutil==7.2.2 numpy==2.4.6 python-multipart
+      - name: Stub work folder
+        shell: bash
+        run: mkdir -p "$AEXO_WORK/Demo/edits/x"
+      - name: Self-checks
+        shell: bash
+        run: |
+          python tools/paths.py
+          python tools/pipeline.py test
+          python tools/catalog.py
+          python tools/adobe.py test
+      - name: Security checks against a test engine
+        shell: bash
+        run: |
+          python tools/engine.py --no-supervise > engine.log 2>&1 &
+          for i in $(seq 60); do curl -sf -H "Host: 127.0.0.1:8799" http://127.0.0.1:8799/api/overview >/dev/null && break; sleep 1; done
+          python tools/sectest.py || { cat engine.log; exit 1; }
+      - name: App build
+        working-directory: app
+        run: |
+          npm ci
+          npm run build
