@@ -58,6 +58,18 @@ def offline():
     check("the app can't move a plan's footage", kept["footage"] == "Demo/x")
     check("the app can't loosen free-only", kept["free_only"] is True)
     check("unknown plan and segment keys are dropped", "extra" not in kept and "_edir" not in kept and "evil" not in kept["segments"][0])
+    # DNS rebinding: a name that passed safe_url but resolves to this PC when connecting must still be refused
+    import threading, urllib.request
+    from http.server import HTTPServer, BaseHTTPRequestHandler
+    srv = HTTPServer(("127.0.0.1", 0), BaseHTTPRequestHandler)
+    threading.Thread(target=srv.handle_request, daemon=True).start()
+    try:
+        E.fetch(urllib.request.Request(f"http://127.0.0.1:{srv.server_port}/"), 5)
+        refused = False
+    except OSError as e:
+        refused = "private address" in str(e)
+    srv.server_close()
+    check("the downloader refuses a connection that lands on a private address", refused)
 
 
 def main():

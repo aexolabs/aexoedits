@@ -1,56 +1,57 @@
-/* AexoEdits design system (v4, Aexo Labs brand kit v1, 2026-12-03; layout rules in notes/design.md).
-   60-30-10: cream surfaces (dark: deep forest) / forest ink (rail, dock, primary pills, ink cards) /
-   brass #C9A66B as the one signature fill (featured card, main action, active nav, progress on dark), always with forest ink on it.
-   Type: Instrument Sans for UI, Cormorant Garamond for page titles, JetBrains Mono for timecodes.
+/* AexoEdits design system (v5, Aexo Labs brand kit v3, 2026-12-05; layout rules in notes/design.md).
+   60-30-10: starked surfaces (dark: near-black) / black (rail, dock, primary pills) and white type / forest only on deep cards /
+   brass #C2A16A as the one signature fill (featured card, main action, active nav, progress on dark), always with dark ink on it.
+   Type: Instrument Sans for UI, Red Hat Display for page titles and the wordmark, JetBrains Mono for timecodes.
    Cards: borderless in light, big radius, kinds plain / deep / volt (= brass); hatched remainders on progress; notched hero. */
 
 :root {
   --font: 'Instrument Sans Variable', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
-  --display: 'Cormorant Garamond', Garamond, Georgia, serif;
+  --display: 'Red Hat Display Variable', 'Red Hat Display', 'Instrument Sans Variable', system-ui, sans-serif;
   --mono: 'JetBrains Mono Variable', 'Cascadia Mono', Consolas, monospace;
   /* the palette */
-  --s0: #142A1D; --s1: #1F3D2B; --s2: #2E5A3F; --s3: #56635A; --s4: #A9B3A6; --s5: #D9D2C2;
-  --volt: #C9A66B; --volt-2: #B8955A; --volt-ink: #142A1D;
+  --s0: #0A0A0A; --s1: #161616; --s2: #262626; --s3: #5E5E5B; --s4: #A8A8A4; --s5: #DADAD6;
+  --forest: #1F3D2B; --forest-2: #2A4A36;  /* secondary only: deep cards */
+  --volt: #C2A16A; --volt-2: #9A7B45; --volt-ink: #0A0A0A;
 
-  /* light: fog page, near-white cards, navy ink */
-  --bg: #EAE2D3; --panel: #F0E9DC; --card: #F7F2E8; --raise: #FFFFFF;
-  --ink: #142A1D; --ink-2: #2E5A3F; --dim: #56635A; --faint: #56635A; /* 4.8:1 on every light surface (was #A9B3A6, 2.3:1) */
-  --line: #E0D6C4; --line-2: #CDBF9F; --hover: #EFE7D8; --card-line: transparent;
-  --accent: #1F3D2B; --accent-ink: #F3EBDD; --accent-soft: #2E5A3F14;
-  --fill: #1F3D2B; --hatch: #A9B3A699; --bar: #1F3D2B;
-  --ink-card: #1F3D2B; --ink-card-2: #2A4A36;
+  /* light: white page, black ink and actions; forest and brass are secondary */
+  --bg: #EEEEEC; --panel: #F3F3F1; --card: #F7F7F7; --raise: #FFFFFF;
+  --ink: #000000; --ink-2: #373634; --dim: #4F4E4B; --faint: #4F4E4B; /* 7:1 or better on every light surface */
+  --line: #E5E5E2; --line-2: #D0D0CC; --hover: #ECECE9; --card-line: transparent;
+  --accent: #000000; --accent-ink: #F7F7F7; --accent-soft: #00000012;
+  --fill: #000000; --hatch: #A8A8A499; --bar: #000000;
+  --ink-card: var(--forest); --ink-card-2: var(--forest-2);
   --live: #D9483F; --warn: #B07C14; --ok: #2E8B5E; --ai: #3D6FD8;
-  --shadow: 0 1px 2px #142A1D0A, 0 22px 40px -30px #142A1D66;
-  /* the rail is always the deepest slate */
-  --rail: #142A1D; --rail-2: #1F3D2B; --rail-ink: #D9D2C2; --rail-dim: #A9B3A6; --rail-line: #2E5A3F;
+  --shadow: 0 1px 2px #0A0A0A0A, 0 22px 40px -30px #0A0A0A66;
+  /* the rail is always black */
+  --rail: #0A0A0A; --rail-2: #1C1C1C; --rail-ink: #DADAD6; --rail-dim: #A8A8A4; --rail-line: #262626;
   --r: 26px; --r-md: 18px; --r-sm: 12px; --gap: 14px;
   --railw: 76px; --panelw: 250px; --top: 46px; --z: 1;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #142A1D; --panel: #13251A; --card: #172C1F; --raise: #203A29;
-    --ink: #F0E9DC; --ink-2: #D9D2C2; --dim: #A9B3A6; --faint: #95A193;
-    --line: #22392A; --line-2: #2E5A3F; --hover: #1D3326; --card-line: #22392A;
-    --accent: #F0E9DC; --accent-ink: #142A1D; --accent-soft: #C9A66B1F;
-    --fill: #C9A66B; --hatch: #56635AAA; --bar: #A9B3A6;
-    --ink-card: #203A29; --ink-card-2: #294833;
+    --bg: #0A0A0A; --panel: #0F0F0F; --card: #151515; --raise: #1F1F1F;
+    --ink: #F7F7F7; --ink-2: #D6D6D2; --dim: #A8A8A4; --faint: #8F8F8B;
+    --line: #202020; --line-2: #2E2E2E; --hover: #1A1A1A; --card-line: #202020;
+    --accent: #F7F7F7; --accent-ink: #0A0A0A; --accent-soft: #C2A16A1F;
+    --fill: #C2A16A; --hatch: #5E5E5BAA; --bar: #A8A8A4;
+    --ink-card: var(--forest); --ink-card-2: #294833;
     --live: #F0605A; --warn: #E8B44B; --ok: #4CC287; --ai: #7AA2F7;
     --shadow: 0 1px 0 #FFFFFF06, 0 24px 44px -30px #000000F0;
-    --rail: #0A170F; --rail-2: #1F3D2B; --rail-line: #22392A;
+    --rail: #050505; --rail-2: #1A1A1A; --rail-line: #202020;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #142A1D; --panel: #13251A; --card: #172C1F; --raise: #203A29;
-  --ink: #F0E9DC; --ink-2: #D9D2C2; --dim: #A9B3A6; --faint: #95A193;
-  --line: #22392A; --line-2: #2E5A3F; --hover: #1D3326; --card-line: #22392A;
-  --accent: #F0E9DC; --accent-ink: #142A1D; --accent-soft: #C9A66B1F;
-  --fill: #C9A66B; --hatch: #56635AAA; --bar: #A9B3A6;
-  --ink-card: #203A29; --ink-card-2: #294833;
+  --bg: #0A0A0A; --panel: #0F0F0F; --card: #151515; --raise: #1F1F1F;
+  --ink: #F7F7F7; --ink-2: #D6D6D2; --dim: #A8A8A4; --faint: #8F8F8B;
+  --line: #202020; --line-2: #2E2E2E; --hover: #1A1A1A; --card-line: #202020;
+  --accent: #F7F7F7; --accent-ink: #0A0A0A; --accent-soft: #C2A16A1F;
+  --fill: #C2A16A; --hatch: #5E5E5BAA; --bar: #A8A8A4;
+  --ink-card: var(--forest); --ink-card-2: #294833;
   --live: #F0605A; --warn: #E8B44B; --ok: #4CC287; --ai: #7AA2F7;
   --shadow: 0 1px 0 #FFFFFF06, 0 24px 44px -30px #000000F0;
-  --rail: #0A170F; --rail-2: #1F3D2B; --rail-line: #22392A;
+  --rail: #050505; --rail-2: #1A1A1A; --rail-line: #202020;
   color-scheme: dark;
 }
 
@@ -66,11 +67,11 @@ a { color: inherit; }
 .shell { display: grid; grid-template-columns: var(--railw) var(--panelw) minmax(0, 1fr); height: 100%; }
 .railbox { padding: 10px 0 10px 10px; display: flex; flex-direction: column; gap: 10px; -webkit-app-region: drag; }
 .rail { flex: 1; background: var(--rail); border-radius: 22px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0;
-  box-shadow: 0 18px 40px -18px #142A1DCC, inset 0 0 0 1px #FFFFFF0A; -webkit-app-region: no-drag; }
+  box-shadow: 0 18px 40px -18px #0A0A0ACC, inset 0 0 0 1px #FFFFFF0A; -webkit-app-region: no-drag; }
 .rail .glyph { width: 40px; height: 40px; margin-bottom: 8px; }
 .rail button { all: unset; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: var(--rail-dim); cursor: pointer; position: relative; }
 .rail button:hover { background: var(--rail-2); color: var(--rail-ink); }
-.rail button[aria-current="page"] { background: var(--volt); color: var(--volt-ink); box-shadow: 0 8px 18px -10px #C9A66B88; }
+.rail button[aria-current="page"] { background: var(--volt); color: var(--volt-ink); box-shadow: 0 8px 18px -10px #C2A16A88; }
 .rail button svg { width: 19px; height: 19px; }
 .rail button .dot { position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 2px var(--rail); }
 .rail .sep { width: 26px; height: 1px; background: var(--rail-line); margin: 6px 0; }
@@ -80,8 +81,7 @@ a { color: inherit; }
 .panel { display: flex; flex-direction: column; min-height: 0; padding: 10px 6px 10px 10px; }
 .panel-in { flex: 1; background: var(--panel); border-radius: 24px; border: 1px solid var(--card-line); box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 .panel-hd { padding: 16px 16px 10px; display: flex; align-items: center; gap: 10px; -webkit-app-region: drag; }
-.panel-hd .wordmark { height: 22px; color: var(--ink); }
-.panel-hd small { margin-left: auto; font: 600 10px var(--mono); letter-spacing: .14em; color: var(--dim); text-transform: uppercase; }
+.panel-hd .wordmark { height: 18px; color: var(--ink); }
 .panel-body { overflow-y: auto; padding: 4px 10px 12px; display: flex; flex-direction: column; gap: 2px; }
 .sec { font: 600 12px var(--font); color: var(--dim); padding: 12px 8px 4px; display: flex; align-items: center; }
 .sec:first-child { padding-top: 4px; }
@@ -113,9 +113,9 @@ a { color: inherit; }
 /* ---------- floating status dock ---------- */
 .dock { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 6px;
   border-radius: 18px; background: color-mix(in srgb, var(--rail) 88%, transparent); backdrop-filter: blur(14px); color: var(--s5);
-  box-shadow: 0 18px 40px -16px #142A1DCC, inset 0 0 0 1px #FFFFFF12; max-width: calc(100% - 32px); z-index: 20; }
+  box-shadow: 0 18px 40px -16px #0A0A0ACC, inset 0 0 0 1px #FFFFFF12; max-width: calc(100% - 32px); z-index: 20; }
 .dock .seg-i { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 12px; font: 500 12px var(--mono); color: var(--s4); white-space: nowrap; }
-.dock .seg-i b { color: #F3EBDD; font-weight: 600; font-family: var(--font); font-size: 12.5px; max-width: 280px; overflow: hidden; text-overflow: ellipsis; }
+.dock .seg-i b { color: #F7F7F7; font-weight: 600; font-family: var(--font); font-size: 12.5px; max-width: 280px; overflow: hidden; text-overflow: ellipsis; }
 .dock .seg-i.now { background: #FFFFFF0D; }
 .dock button.seg-i { all: unset; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 12px; font: 500 12px var(--mono); color: var(--s4); cursor: pointer; }
 .dock button.seg-i:hover { background: #FFFFFF12; color: #fff; }
@@ -124,7 +124,7 @@ a { color: inherit; }
 .dock .mini > i { display: block; height: 100%; background: var(--volt); }
 
 /* ---------- type ---------- */
-h1 { font: 600 34px/1.08 var(--display); letter-spacing: -.005em; margin: 0; text-wrap: balance; }
+h1 { font: 680 28px/1.1 var(--display); letter-spacing: -.015em; margin: 0; text-wrap: balance; }
 h2 { font: 660 15.5px/1.3 var(--font); margin: 0; letter-spacing: -.005em; }
 .lede { color: var(--dim); font-size: 14.5px; max-width: 72ch; margin: 6px 0 0; }
 .muted { color: var(--dim); }
@@ -135,13 +135,13 @@ h2 { font: 660 15.5px/1.3 var(--font); margin: 0; letter-spacing: -.005em; }
 /* ---------- cards ---------- */
 .card { background: var(--card); border: 1px solid var(--card-line); border-radius: var(--r); box-shadow: var(--shadow); min-width: 0; position: relative; }
 /* deep card: dark slate, light text, lime fills (the 30% tone). Tokens are re-pointed so every child adapts. */
-.card.deep { background: var(--ink-card); color: #F3EBDD; border-color: transparent;
-  --ink: #F3EBDD; --ink-2: #D9D2C2; --dim: #A9B3A6; --faint: #95A193; --line: #FFFFFF14; --line-2: #FFFFFF26; --hover: #FFFFFF10;
+.card.deep { background: var(--ink-card); color: #F7F7F7; border-color: transparent;
+  --ink: #F7F7F7; --ink-2: #DADAD6; --dim: #B4BDB1; --faint: #A3AD9F; --line: #FFFFFF14; --line-2: #FFFFFF26; --hover: #FFFFFF10;
   --raise: var(--ink-card-2); --card: var(--ink-card); --fill: var(--volt); --hatch: #FFFFFF2E; --accent: var(--volt); --accent-ink: var(--volt-ink); color-scheme: dark; }
 /* volt card: the one signature card per screen */
 .card.volt { background: var(--volt); color: var(--volt-ink); border-color: transparent; box-shadow: 0 22px 40px -28px #8A6A3399;
-  --ink: #142A1D; --ink-2: #2A4A36; --dim: #3F5A47; --faint: #55684F; --line: #142A1D1F; --line-2: #142A1D33; --hover: #142A1D12;
-  --raise: #DCC08F; --fill: #142A1D; --hatch: #142A1D47; --accent: #142A1D; --accent-ink: var(--volt); color-scheme: light; }
+  --ink: #0A0A0A; --ink-2: #2B2A27; --dim: #3E3B35; --faint: #4F4B43; --line: #0A0A0A1F; --line-2: #0A0A0A33; --hover: #0A0A0A12;
+  --raise: #DCC08F; --fill: #0A0A0A; --hatch: #0A0A0A47; --accent: #0A0A0A; --accent-ink: var(--volt); color-scheme: light; }
 .card > .hd { display: flex; align-items: center; gap: 10px; padding: 18px 20px 10px; }
 .card > .hd .slate { display: none; }
 .card > .hd .end { margin-left: auto; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
@@ -173,7 +173,7 @@ h2 { font: 660 15.5px/1.3 var(--font); margin: 0; letter-spacing: -.005em; }
 /* versions-per-video strip: solid = final, volt = waiting for you, hatched = in progress */
 .strip { display: flex; align-items: flex-end; gap: min(6px, .45vw); height: 74px; overflow: hidden; }
 .strip i { width: 22px; flex: 0 1 22px; min-width: 4px; border-radius: 8px; background: var(--bar); min-height: 14px; }
-.strip i.rev { background: var(--volt); box-shadow: inset 0 0 0 1px #142A1D22; }
+.strip i.rev { background: var(--volt); box-shadow: inset 0 0 0 1px #0A0A0A22; }
 .strip i.wip { background: repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, transparent 1.5px 6px); box-shadow: inset 0 0 0 1px var(--line-2); }
 .strip-l { display: flex; justify-content: space-between; gap: 12px; font: 600 11px var(--font); color: var(--dim); margin-top: 6px; }
 
@@ -189,7 +189,7 @@ h2 { font: 660 15.5px/1.3 var(--font); margin: 0; letter-spacing: -.005em; }
 .card.volt .go, .card.volt .go:hover { background: var(--s0); color: var(--volt); box-shadow: none; }
 .card.deep .go, .card.deep .go:hover { background: var(--volt); color: var(--volt-ink); box-shadow: none; }
 .card.volt .go:hover, .card.deep .go:hover { filter: brightness(1.12); }
-.card.volt .chip { background: #142A1D14; }
+.card.volt .chip { background: #0A0A0A14; }
 .statc .chip { align-self: flex-start; }
 .chip { display: inline-flex; align-items: center; gap: 6px; font: 600 11.5px var(--font); padding: 3px 10px; border-radius: 999px; background: var(--hover); color: var(--ink-2); }
 
@@ -276,7 +276,7 @@ table.t td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align:
 .pl { position: relative; min-width: 0; }
 .pl video { max-height: calc(64vh / var(--z)); }  /* 9:16 renders are height-bound: leave room for the timeline and markers under the player */
 .players.side .pl video { max-height: calc(72vh / var(--z)); }
-.tag-v { position: absolute; top: 10px; left: 10px; z-index: 2; font: 600 11.5px var(--mono); padding: 2px 9px; border-radius: 999px; background: #142A1DCC; color: var(--s5); pointer-events: none; }
+.tag-v { position: absolute; top: 10px; left: 10px; z-index: 2; font: 600 11.5px var(--mono); padding: 2px 9px; border-radius: 999px; background: #0A0A0ACC; color: var(--s5); pointer-events: none; }
 .ink { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; z-index: 3; touch-action: none; border-radius: 14px; box-shadow: inset 0 0 0 2px #FF3B3B66; }
 .tl { position: relative; height: 26px; border-radius: 10px; background: var(--hover); cursor: pointer; overflow: hidden; }
 .tl .io { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--ai) 22%, transparent); }
@@ -287,8 +287,8 @@ table.t td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align:
 .keys b { font-family: var(--mono); font-weight: 600; color: var(--ink-2); }
 .stampc { all: unset; cursor: pointer; font: 600 11.5px var(--mono); padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
 .stampc:hover { filter: brightness(1.15); }
-.lock { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 20px; background: var(--ink-card); color: #F0E9DC;
-  --accent: var(--volt); --accent-ink: var(--volt-ink); --line-2: #FFFFFF26; --ink-2: #D9D2C2; --raise: var(--ink-card-2); color-scheme: dark; }
+.lock { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 20px; background: var(--ink-card); color: #F7F7F7;
+  --accent: var(--volt); --accent-ink: var(--volt-ink); --line-2: #FFFFFF26; --ink-2: #D9DCD3; --raise: var(--ink-card-2); color-scheme: dark; }
 .lock > svg { color: var(--volt); }
 
 
@@ -323,7 +323,7 @@ table.t td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align:
   .strip { height: 56px; gap: 5px; } .strip i { flex: 1; width: auto; }
   .mnav { display: flex; position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 30;
     justify-content: space-around; padding: 6px; border-radius: 22px; background: color-mix(in srgb, var(--rail) 92%, transparent);
-    backdrop-filter: blur(14px); box-shadow: 0 18px 40px -16px #142A1DCC, inset 0 0 0 1px #FFFFFF12; }
+    backdrop-filter: blur(14px); box-shadow: 0 18px 40px -16px #0A0A0ACC, inset 0 0 0 1px #FFFFFF12; }
   .mnav button { all: unset; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0; border-radius: 16px;
     color: var(--s4); font: 600 10.5px var(--font); position: relative; }
   .mnav button[aria-current="page"] { background: var(--volt); color: var(--volt-ink); }

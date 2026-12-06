@@ -382,31 +382,60 @@ def guess_license(host):
 
 
 def safe_url(url):
-    import ipaddress, socket
+    import socket
     from urllib.parse import urlparse
     u = urlparse(url)
     if u.scheme not in ("http", "https") or not u.hostname:
         return None
     try:  # never let a link point the engine at this PC or the private network
-        for info in socket.getaddrinfo(u.hostname, None):
-            ip = ipaddress.ip_address(info[4][0])
-            if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip in ipaddress.ip_network("100.64.0.0/10"):
-                return None
+        if any(private_ip(info[4][0]) for info in socket.getaddrinfo(u.hostname, None)):
+            return None
     except (OSError, ValueError):
         return None
     return u
 
 
+def private_ip(addr):
+    import ipaddress
+    ip = ipaddress.ip_address(addr.split("%")[0])
+    return ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip in ipaddress.ip_network("100.64.0.0/10")
+
+
 def fetch(req, timeout):
     """urlopen that checks every redirect hop with safe_url (a public link can't bounce us onto this PC or the LAN)."""
-    import urllib.error, urllib.request
+    import http.client, socket, urllib.error, urllib.request
 
     class Checked(urllib.request.HTTPRedirectHandler):
         def redirect_request(self, rq, fp, code, msg, headers, newurl):
             if not safe_url(newurl):
                 raise urllib.error.URLError("the link redirects to a private address")
             return super().redirect_request(rq, fp, code, msg, headers, newurl)
-    return urllib.request.build_opener(Checked).open(req, timeout=timeout)
+
+    # The name is looked up again when connecting, so a site could switch its DNS to a private address after safe_url
+    # passed it. Check the address actually connected to instead.
+    # shortcut: a system HTTP proxy on the LAN is refused too; allow it if someone needs one.
+    def checked_connection(*a, **kw):
+        sock = socket.create_connection(*a, **kw)
+        if private_ip(sock.getpeername()[0]):  # before TLS or the request: nothing is sent to that address
+            sock.close()
+            raise OSError("the link points at a private address")
+        return sock
+
+    def pinned(base):
+        class Conn(base):
+            def __init__(self, *a, **kw):
+                super().__init__(*a, **kw)
+                self._create_connection = checked_connection
+        return Conn
+
+    class Pin:
+        def do_open(self, http_class, rq, **kw):
+            return super().do_open(pinned(http_class), rq, **kw)
+
+    class Http(Pin, urllib.request.HTTPHandler): pass
+
+    class Https(Pin, urllib.request.HTTPSHandler): pass
+    return urllib.request.build_opener(Checked, Http, Https).open(req, timeout=timeout)
 
 
 @app.post("/api/assets/inspect")

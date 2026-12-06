@@ -1,17 +1,15 @@
-// Renders the app icons from the glyph (the Aexo Labs A-flask with a brass play mark, brand kit v1): PNGs for the app and phone, plus icon.ico.
-// Run: app\node_modules\electron\dist\electron.exe app\scripts\icons.cjs
+// Renders the app icons from src/brand/aexoedits-icon.svg (Aexo Labs brand kit v3: the folded-band A with a brass camera):
+// PNGs for the app and phone, plus icon.ico.
+// Run from the repo root: app/node_modules/electron/dist/electron.exe app/scripts/icons.cjs
 const { app, BrowserWindow } = require('electron')
 const fs = require('fs')
 const path = require('path')
 
-const A = path.rconst svg = (size, round) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 1024 1024">
-  <rect width="1024" height="1024" rx="${round ? 230 : 0}" fill="#1F3D2B"/>
-  <g transform="translate(262 196) scale(3.125) translate(-20 0)" fill="#F3EBDD">
-  <path d="M80 74V106L35 194Q29 208 44 208H58Q66 208 70 200Q100 150 130 200Q134 208 142 208H156Q171 208 165 194L120 106V74" fill="none" stroke="#F3EBDD" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="106" cy="46" r="8.5"/><circle cx="91" cy="26" r="5.5"/><circle cx="108" cy="9" r="3.5"/>
-  <path fill="#B8955A" d="M90 120L116 136L90 152Z"/></g></svg>`
-
-.6 15v13"/></g></svg>`
+const A = path.resolve(__dirname, '..')
+const ICON = fs.readFileSync(path.join(A, 'src', 'brand', 'aexoedits-icon.svg'), 'utf8')
+// iOS rounds the corners itself, so the apple-touch icon is drawn square
+const svg = (size, round) => ICON.replace('width="512" height="512"', `width="${size}" height="${size}"`)
+  .replace('rx="112"', round ? 'rx="112"' : 'rx="0"')
 
 async function render(win, size, round) {
   const html = `<html><body style="margin:0;background:transparent">${svg(size, round)}</body></html>`
