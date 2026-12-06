@@ -221,6 +221,12 @@ function brandShortcuts() {
     appUserModelId: 'AexoLabs.AexoEdits', description: 'AexoEdits' }
   const start = path.join(app.getPath('appData'), 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'AexoEdits.lnk')
   try { shell.writeShortcutLink(start, 'create', link) } catch (e) { log('start menu shortcut:', e.message) }
+  // Electron may leave its own "Electron.lnk" with our app id and its atom icon, and the taskbar can pick that one
+  const dir = path.dirname(start)
+  for (const f of require('fs').readdirSync(dir).filter(n => n.toLowerCase().endsWith('.lnk') && n !== 'AexoEdits.lnk')) {
+    try { if (shell.readShortcutLink(path.join(dir, f)).appUserModelId === link.appUserModelId) shell.writeShortcutLink(path.join(dir, f), 'update', link) }
+    catch {}  // not a readable shortcut: not ours
+  }
   const desk = path.join(app.getPath('desktop'), 'AexoEdits.lnk')
   try { if (require('fs').existsSync(desk)) shell.writeShortcutLink(desk, 'update', link) } catch (e) { log('desktop shortcut:', e.message) }
 }

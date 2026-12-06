@@ -86,7 +86,7 @@ export default function App() {
 
       <aside className="panel" aria-label="Context">
         <div className="panel-in">
-          <div className="panel-hd"><Wordmark className="wordmark" /><small>edits</small></div>
+          <div className="panel-hd"><Wordmark className="wordmark" /></div>
           <div className="panel-body">
             <div className="sec">Profiles</div>
             {ov?.clients.map(c => <button key={c.client} className="item" aria-current={route === `work/${c.client}` ? 'page' : undefined} onClick={e => go(`work/${c.client}`, e.ctrlKey)}>
