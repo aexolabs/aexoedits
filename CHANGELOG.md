@@ -2,6 +2,11 @@
 
 All notable changes to AexoEdits. Versions follow [semver](https://semver.org); dates are when the version was cut.
 
+## Unreleased
+
+- **Guides:** `docs/` for users: install (SmartScreen + checksum), getting started, updating, uninstall,
+  troubleshooting. `CONTRIBUTING.md` and issue forms (bug, idea; security goes to private reporting).
+
 ## 0.3.0 (2026-12-02)
 
 First public release: free and open source (MIT) under Aexo Labs.
