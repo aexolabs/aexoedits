@@ -47,5 +47,5 @@ On the iPhone, remove the old Home Screen icon and add the new address the same 
 
 ## Paths
 Plans store footage relative to the project; project files inside plans use `@/...` (e.g. the end card), so nothing
-points at `D:\`. CLAUDE.md and older notes mention `D:\VideoPipeline` and `venv\Scripts\python.exe`: read those as
+points at `D:\`. CLAUDE.md and older notes mention a `D:\` code folder and `venv\Scripts\python.exe`: read those as
 `~/AexoEdits` and `venv/bin/python` on the Mac.
