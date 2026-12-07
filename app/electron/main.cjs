@@ -21,7 +21,7 @@ app.on('child-process-gone', (_e, d) => log('helper crashed:', d.type, d.reason,
 log('start', process.versions.electron)
 
 const ENGINE = 'http://127.0.0.1:' + (process.env.AEXO_ENGINE_PORT || 8766)  // another port if 8766 is taken
-// the code folder: the repo when run from source (D:\VideoPipeline), resources\code inside an installed copy
+// the code folder: the repo when run from source, resources\code inside an installed copy
 const ROOT = app.isPackaged ? path.join(process.resourcesPath, 'code') : path.resolve(__dirname, '..', '..')
 const PYW = process.platform === 'win32' ? path.join(ROOT, 'venv', 'Scripts', 'pythonw.exe') : path.join(ROOT, 'venv', 'bin', 'python')
 const ICON = path.join(__dirname, 'icon.png')
