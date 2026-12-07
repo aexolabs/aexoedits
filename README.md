@@ -6,7 +6,9 @@ Free local tools do the heavy lifting: ffmpeg, Whisper and small local models. C
 directs, reading text only (transcripts, measurements, notes). The editor is the quality assessor: reviews, leaves notes,
 approves, edits in the app's editor or by hand in Premiere / After Effects. Client footage, frames and audio never leave the PC.
 
-Free and open source (MIT). What changed in each version: [`CHANGELOG.md`](CHANGELOG.md). How to
+Free and open source (MIT). Guides for users (install, getting started, updating, uninstall, troubleshooting):
+[`docs/`](docs/README.md). What changed in each version: [`CHANGELOG.md`](CHANGELOG.md). Want to help:
+[`CONTRIBUTING.md`](CONTRIBUTING.md). How to
 version and publish it: [Releases](#releases) below.
 
 ---

@@ -1,0 +1,39 @@
+name: Bug report
+description: Something doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks! Please check [Troubleshooting](https://github.com/aexolabs/aexoedits/blob/main/docs/troubleshooting.md) first. Never attach footage or audio you don't own.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: From the installer file name, or "version" in app/package.json when run from source (e.g. 0.3.0).
+    validations:
+      required: true
+  - type: dropdown
+    id: setup
+    attributes:
+      label: How do you run it?
+      options: [Windows installer, Windows from source, Mac from source]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The last lines of %LOCALAPPDATA%\AexoEdits\logs\engine.log (or the setup window), if any.
+      render: text
+  - type: input
+    id: pc
+    attributes:
+      label: Computer
+      description: Windows/macOS version, GPU, RAM.
